@@ -151,8 +151,25 @@ workspace/                 ← YOUR system. Gitignored. Never published.
 ```
 
 `workspace/` is in `.gitignore` from the first commit. Nothing about your
-product, your tokens, or your rules ends up in this repo. If your system is
-shared with a team, point `workspace/` at a private repo of your own.
+product, your tokens, or your rules ends up in this repo.
+
+### Backing `workspace/` with a private repo
+
+If your system is shared with a team, or you just want it versioned, clone a
+private repo into `workspace/`:
+
+```bash
+git clone git@github.com:you/your-design-system.git workspace
+```
+
+Because `workspace/` is gitignored, the nested repo is invisible to this one.
+You commit and push design system changes from inside `workspace/`, on their own
+history, to their own remote.
+
+> **Do not use a git submodule for this.** A submodule records the private
+> repo's URL in `.gitmodules`, which *is* committed — so the name and location of
+> your private design system would be published in this repo's public history.
+> A plain nested clone leaks nothing.
 
 ## Design decisions in this tool
 
