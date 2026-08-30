@@ -1,0 +1,18 @@
+{
+  "name": "design-system-curator",
+  "description": "Evaluate proposed UI components against your design system, critique them, and decide with a human whether to reuse, extend, add, or reject — capturing the reasoning as versioned rules.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Yuehui Du"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/design-system-curator",
+  "keywords": [
+    "design-system",
+    "design-review",
+    "components",
+    "figma",
+    "design-tokens",
+    "governance"
+  ],
+  "license": "MIT"
+}

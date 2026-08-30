@@ -1,0 +1,7 @@
+# Your design system lives here. It is YOURS and never gets published.
+workspace/
+
+.DS_Store
+node_modules/
+*.log
+.env
