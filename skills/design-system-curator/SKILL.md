@@ -174,6 +174,15 @@ Present the diff. **Stop. Wait for the human.** Do not write to `workspace/`
 until the designer accepts. When they accept, apply the diff, bump the affected
 files, and append to `CHANGELOG.md`.
 
+### 8. Publish (only after acceptance)
+
+Accepted components can be pushed to a Claude Design project as browsable
+preview cards, for teammates who will never open a Markdown file. This is a
+separate, separately-confirmed step — see `references/06-publishing.md`.
+
+The knowledge base stays the source of truth; Claude Design gets a rendering of
+it. Never publish a draft, a proposal, or a `proposed`-status rule.
+
 ---
 
 ## Capturing rules from screens
@@ -210,6 +219,7 @@ Load only what the current task needs.
 | `references/03-question-bank.md` | building any question list |
 | `references/04-rule-authoring.md` | writing or amending a rule |
 | `references/05-figma-intake.md` | the candidate is a Figma URL |
+| `references/06-publishing.md` | pushing accepted components to Claude Design |
 
 Scaffolds for new files live in this skill's `templates/` directory:
 `templates/design-system/` (SYSTEM, tokens, component and rule templates) and

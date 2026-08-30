@@ -5,6 +5,7 @@ since: <YYYY-MM-DD>
 owner: design
 tags: []
 rules-documented: false
+published: null           # set by /ds-publish; tracks project, path, date, spec-hash
 ---
 
 ## Purpose

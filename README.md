@@ -110,10 +110,35 @@ incomplete — it grows one review at a time.
 | `/ds-intake <describe a rule>` | turn a habit into a versioned rule |
 | `/ds-rules [id \| component]` | index or inspect rules |
 | `/ds-decide <decision>` | record an ADR, including one that overrules the review |
+| `/ds-publish [component]` | push accepted components to a Claude Design project |
 | `/ds-audit` | drift, gaps, contradictions across the whole system |
 
 Figma URLs work best with the [Figma MCP server](https://developers.figma.com)
 connected; without it, use a screenshot plus a description.
+
+## Publishing to Claude Design
+
+Once you accept a component into your local system, `/ds-publish` renders it as a
+self-contained, token-driven preview card and pushes it to a
+[Claude Design](https://claude.ai/design) design-system project — so teammates
+who will never open a Markdown file can still browse the system.
+
+The knowledge base stays the source of truth. Claude Design gets a rendering of
+it, pushed **incrementally** — only components whose spec changed since their
+last publish, tracked by a hash in each component's frontmatter.
+
+Guardrails, because this sends content off your machine:
+
+- Drafts and proposals are never published. Only what a human accepted.
+- Every publish shows its full path list and stops for confirmation. Confirming
+  one publish does not confirm the next.
+- It never deletes a remote path just because you have no local counterpart —
+  someone else may own it.
+- ADRs stay local by default. They record internal disagreement candidly, and
+  that candour is for your team, not a browsable gallery.
+
+Requires design-system authorization: run `/design-login` once from an
+interactive Claude Code terminal.
 
 ## Your design system stays yours
 

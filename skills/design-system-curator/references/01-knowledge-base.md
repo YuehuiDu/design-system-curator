@@ -44,6 +44,7 @@ since: 2026-08-30
 owner: design
 tags: [container, surface]
 rules-documented: true
+published: null           # set by /ds-publish
 ---
 
 ## Purpose

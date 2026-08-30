@@ -1,6 +1,9 @@
 # Your design system lives here. It is YOURS and never gets published.
 workspace/
 
+# Rendered preview bundles built for publishing.
+build/
+
 .DS_Store
 node_modules/
 *.log
