@@ -75,7 +75,7 @@ where the reasoning lives.
 The condition is the whole rule. Get it wrong and the rule fires on the wrong
 cases forever.
 
-- **Condition on data or context, never on a screen name.** "When the connections
+- **Condition on data or context, never on a screen name.** "When the team directory
   page…" is not a rule. "When list items belong to two or more named groups…" is.
 - **Make it decidable.** Someone reading the rule must be able to answer yes or no
   by looking at the design. "When the list feels dense" is not decidable.

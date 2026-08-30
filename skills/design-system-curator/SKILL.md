@@ -45,7 +45,7 @@ workspace/
   decisions/
     ADR-0001-....md         why we chose, and what we rejected
   intake/
-    2026-08-30-connections.md   raw candidate + Q&A transcript
+    2026-08-30-team-directory.md   raw candidate + Q&A transcript
   CHANGELOG.md
 ```
 
