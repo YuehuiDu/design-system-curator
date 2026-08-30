@@ -77,7 +77,7 @@ every rule as law.
 ## Install
 
 ```bash
-/plugin marketplace add YOUR_GITHUB_USERNAME/design-system-curator
+/plugin marketplace add YuehuiDu/design-system-curator
 ```
 
 ```bash
