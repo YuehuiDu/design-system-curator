@@ -5,13 +5,13 @@ argument-hint: "[optional: path to a Figma library, token file, or existing docs
 
 Initialize a design system knowledge base.
 
-Load the `ds-curator` skill, then follow the "Initialization" section
+Load the `design-system-curator` skill, then follow the "Initialization" section
 of its `references/01-knowledge-base.md`.
 
 1. Check whether `workspace/` or `design-system/` already exists. If it does,
    stop and report what is already there — do not overwrite.
 2. Copy the scaffold from `templates/design-system/` inside the
-   `ds-curator` skill directory into `workspace/`.
+   `design-system-curator` skill directory into `workspace/`.
 3. If the user provided a source ($ARGUMENTS) — a Figma library URL, a token
    file, a CSS custom-property block, a Storybook — ingest **values verbatim**.
    Do not invent usage rules from a tool; tools show what exists, not why.

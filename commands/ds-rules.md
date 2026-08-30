@@ -5,7 +5,7 @@ argument-hint: "[rule id, component name, or blank for the full index]"
 
 Show the design system rules: $ARGUMENTS
 
-Load the `ds-curator` skill, then read `workspace/rules/`.
+Load the `design-system-curator` skill, then read `workspace/rules/`.
 
 - **No argument** — render an index table: id, name, status, scope, applies-to,
   evidence count. Sort by status (`established` first). After the table, flag:

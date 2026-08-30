@@ -1,5 +1,5 @@
 ---
-name: ds-curator
+name: design-system-curator
 description: Evaluate and critique a proposed UI component, pattern, or screen against an existing design system, then decide with the designer whether to reuse, extend, add, or reject it. Use when the user asks to review a new component, check a screen against the design system, resolve whether something is a new component or a variant, capture a design rule they have been evolving, audit for design drift, or run design system governance. Triggers on "does this belong in the design system", "is this a new component or a variant", "review this Figma frame", "add this rule to the system", "critique this pattern", "design system review".
 ---
 

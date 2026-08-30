@@ -1,4 +1,4 @@
-# ds-curator
+# Design System Curator
 
 A Claude Code plugin that reviews proposed UI against your design system — and,
 more importantly, captures the rules you have been evolving in your head while
@@ -79,14 +79,14 @@ every rule as law.
 ## Install as a plugin
 
 ```bash
-/plugin marketplace add YuehuiDu/ds-curator
+/plugin marketplace add YuehuiDu/design-system-curator
 ```
 
 Registers this repo as a plugin marketplace Claude Code can install from. Run
 once. It only tells Claude where to look — nothing is installed yet.
 
 ```bash
-/plugin install ds-curator
+/plugin install design-system-curator
 ```
 
 Installs the plugin: the skill, all seven `/ds-*` commands, and the templates.
@@ -98,7 +98,7 @@ No plugin machinery, and edits to the repo take effect immediately — useful
 while you are still shaping the guidance.
 
 ```bash
-ln -s "$PWD/skills/ds-curator" ~/.claude/skills/ds-curator
+ln -s "$PWD/skills/design-system-curator" ~/.claude/skills/design-system-curator
 ```
 
 Symlinks the skill into your user-level Claude config, making it available in
@@ -114,7 +114,7 @@ Swap `~/.claude/` for `.claude/` inside a project to scope it to that project
 only. Restart your session either way — skills and commands load at startup.
 
 ```bash
-rm ~/.claude/skills/ds-curator ~/.claude/commands/ds-*.md
+rm ~/.claude/skills/design-system-curator ~/.claude/commands/ds-*.md
 ```
 
 Uninstalls. Removes only the symlinks; the repo is untouched.
@@ -332,8 +332,8 @@ Read-only. Proposes nothing destructive.
 # How the pieces fit
 
 ```
-ds-curator/                ← the engine. Public, generic, no product content.
-  skills/ds-curator/       SKILL.md, references, templates
+design-system-curator/                ← the engine. Public, generic, no product content.
+  skills/design-system-curator/       SKILL.md, references, templates
   commands/                the seven /ds-* commands
 
 workspace/                 ← YOUR system. Gitignored. Never published here.

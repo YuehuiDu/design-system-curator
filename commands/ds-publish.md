@@ -5,7 +5,7 @@ argument-hint: "[component name, or blank to publish everything stale]"
 
 Publish to Claude Design: $ARGUMENTS
 
-Load the `ds-curator` skill and `references/06-publishing.md`, then
+Load the `design-system-curator` skill and `references/06-publishing.md`, then
 follow that sequence exactly. The `DesignSync` tool enforces
 `list/read → finalize_plan → write/delete`.
 
