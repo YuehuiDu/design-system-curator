@@ -1,4 +1,4 @@
-# Design System Curator
+# ds-curator
 
 A Claude Code plugin that reviews proposed UI against your design system — and,
 more importantly, captures the rules you have been evolving in your head while
@@ -74,102 +74,292 @@ every rule as law.
 
 ---
 
-## Install
+# Setup
+
+## Install as a plugin
 
 ```bash
-/plugin marketplace add YuehuiDu/design-system-curator
+/plugin marketplace add YuehuiDu/ds-curator
 ```
 
+Registers this repo as a plugin marketplace Claude Code can install from. Run
+once. It only tells Claude where to look — nothing is installed yet.
+
 ```bash
-/plugin install design-system-curator
+/plugin install ds-curator
 ```
 
-Or install it as a plain skill — no plugin machinery required:
+Installs the plugin: the skill, all seven `/ds-*` commands, and the templates.
+Restart your session afterwards so they load.
+
+## Or install as a plain skill
+
+No plugin machinery, and edits to the repo take effect immediately — useful
+while you are still shaping the guidance.
 
 ```bash
-ln -s "$PWD/skills/design-system-curator" ~/.claude/skills/design-system-curator
+ln -s "$PWD/skills/ds-curator" ~/.claude/skills/ds-curator
+```
+
+Symlinks the skill into your user-level Claude config, making it available in
+every project you open. Run from the repo root.
+
+```bash
 for f in commands/ds-*.md; do ln -s "$PWD/$f" ~/.claude/commands/$(basename $f); done
 ```
 
-Use `.claude/` inside a project instead of `~/.claude/` to scope it to one project.
-Restart your Claude Code session afterwards so the new skill and commands load.
+Symlinks the seven slash commands the same way.
 
-## Use
+Swap `~/.claude/` for `.claude/` inside a project to scope it to that project
+only. Restart your session either way — skills and commands load at startup.
 
 ```bash
-/ds-init
+rm ~/.claude/skills/ds-curator ~/.claude/commands/ds-*.md
 ```
 
-Sets up `workspace/` and interviews you for the essentials. Deliberately
-incomplete — it grows one review at a time.
+Uninstalls. Removes only the symlinks; the repo is untouched.
 
-| Command | Does |
-|---|---|
-| `/ds-init` | scaffold and interview for a new knowledge base |
-| `/ds-evaluate <figma-url \| description>` | full review of a candidate |
-| `/ds-intake <describe a rule>` | turn a habit into a versioned rule |
-| `/ds-rules [id \| component]` | index or inspect rules |
-| `/ds-decide <decision>` | record an ADR, including one that overrules the review |
-| `/ds-publish [component]` | push accepted components to a Claude Design project |
-| `/ds-audit` | drift, gaps, contradictions across the whole system |
+## Authorize publishing (optional)
 
-Figma URLs work best with the [Figma MCP server](https://developers.figma.com)
-connected; without it, use a screenshot plus a description.
-
-## Publishing to Claude Design
-
-Once you accept a component into your local system, `/ds-publish` renders it as a
-self-contained, token-driven preview card and pushes it to a
-[Claude Design](https://claude.ai/design) design-system project — so teammates
-who will never open a Markdown file can still browse the system.
-
-The knowledge base stays the source of truth. Claude Design gets a rendering of
-it, pushed **incrementally** — only components whose spec changed since their
-last publish, tracked by a hash in each component's frontmatter.
-
-Guardrails, because this sends content off your machine:
-
-- Drafts and proposals are never published. Only what a human accepted.
-- Every publish shows its full path list and stops for confirmation. Confirming
-  one publish does not confirm the next.
-- It never deletes a remote path just because you have no local counterpart —
-  someone else may own it.
-- ADRs stay local by default. They record internal disagreement candidly, and
-  that candour is for your team, not a browsable gallery.
-
-Requires design-system authorization: run `/design-login` once from an
-interactive Claude Code terminal.
-
-## Your design system stays yours
-
-```
-design-system-curator/     ← the engine. Public, generic, no product content.
-  skills/  commands/  templates/
-
-workspace/                 ← YOUR system. Gitignored. Never published.
-  SYSTEM.md  tokens.md  components/  rules/  decisions/  CHANGELOG.md
+```bash
+/design-login
 ```
 
-`workspace/` is in `.gitignore` from the first commit. Nothing about your
-product, your tokens, or your rules ends up in this repo.
+Grants design-system scopes so `/ds-publish` can write to your
+[Claude Design](https://claude.ai/design) projects. Run once, from an
+**interactive** terminal — it cannot run in a headless or SDK session. Skip this
+if you are not publishing.
 
-### Backing `workspace/` with a private repo
-
-If your system is shared with a team, or you just want it versioned, clone a
-private repo into `workspace/`:
+## Back your system with a private repo (optional)
 
 ```bash
 git clone git@github.com:you/your-design-system.git workspace
 ```
 
-Because `workspace/` is gitignored, the nested repo is invisible to this one.
-You commit and push design system changes from inside `workspace/`, on their own
-history, to their own remote.
+Clones a private repo into `workspace/`. Because `workspace/` is gitignored, the
+nested repo is invisible to this one — you commit design system changes from
+inside `workspace/`, to its own remote.
 
 > **Do not use a git submodule for this.** A submodule records the private
 > repo's URL in `.gitmodules`, which *is* committed — so the name and location of
 > your private design system would be published in this repo's public history.
 > A plain nested clone leaks nothing.
+
+---
+
+# Commands
+
+Seven commands. Two of them write to your knowledge base, one writes off your
+machine, and all three stop for confirmation first.
+
+| Command | One line | Writes? |
+|---|---|---|
+| [`/ds-init`](#ds-init) | create the knowledge base | `workspace/` |
+| [`/ds-evaluate`](#ds-evaluate) | review a candidate against the system | on approval |
+| [`/ds-intake`](#ds-intake) | turn a habit into a versioned rule | on approval |
+| [`/ds-rules`](#ds-rules) | list or inspect rules | no — read-only |
+| [`/ds-decide`](#ds-decide) | record a decision as an ADR | `workspace/decisions/` |
+| [`/ds-publish`](#ds-publish) | push accepted components to Claude Design | off-machine |
+| [`/ds-audit`](#ds-audit) | find drift, gaps, contradictions | no — read-only |
+
+---
+
+### `/ds-init`
+
+```bash
+/ds-init
+/ds-init https://figma.com/design/abc/Library
+/ds-init ./src/styles/tokens.css
+```
+
+**Creates `workspace/`** — your knowledge base — and interviews you to fill it.
+The optional argument is a source to ingest: a Figma library, a token file, a
+CSS custom-property block, a Storybook.
+
+Values from a source are ingested **verbatim**; usage rules are not ingested at
+all. Tools can show what exists, but only you know why. Anything pulled in this
+way is marked `rules-documented: false` until somebody states how to use it.
+
+It fills `SYSTEM.md` (principles, platforms, constraints), `tokens.md` (the
+scales), and five or six of your most-used components. Then it stops. It leaves
+`rules/` empty on purpose — a rule invented before a screen exists is a guess.
+
+**Run it once, per design system.** The result is deliberately incomplete;
+`/ds-evaluate` and `/ds-intake` are how it grows.
+
+---
+
+### `/ds-evaluate`
+
+```bash
+/ds-evaluate https://figma.com/design/abc/Activity-Feed
+/ds-evaluate a card that holds a grouped list with a collapsible header
+/ds-evaluate ./src/components/GroupedList.tsx
+```
+
+**The main review.** Runs the full seven-step pipeline and ends with a verdict:
+
+| Verdict | Meaning |
+|---|---|
+| **REUSE** | it already exists — here is which component, and what your design gives up to fit it |
+| **EXTEND** | near-match — here is the exact variant or slot to add to the existing component |
+| **ADD** | genuinely new — here is a complete drafted spec, and what it will cost you forever |
+| **CONFLICT** | it breaks a rule — resolve the rule before touching any component |
+
+You also get the three closest existing components with scores, a rule-by-rule
+pass/violate/not-applicable check, a critique naming any anti-patterns it found,
+and a question list with blocking items marked ▲.
+
+**It stops after presenting the diff.** Nothing is written until you accept.
+
+Figma URLs work best with the [Figma MCP server](https://developers.figma.com)
+connected. Without it, pass a screenshot plus a description — the skill will say
+so rather than guessing at structure it cannot see.
+
+---
+
+### `/ds-intake`
+
+```bash
+/ds-intake grouped lists get one card per group; plain lists get one card per item
+/ds-intake destructive actions always sit on the right and always confirm
+```
+
+**Turns something you have been doing into a rule the system can check.** This
+is the command that captures what is currently only in your head.
+
+It will not simply transcribe you. It restates the rule as `when` / `then` /
+`else`, then hunts for what is missing: the boundary cases (zero, exactly one,
+the maximum), conflicts with rules you already have, and whether it holds on two
+existing screens. If it contradicts something you shipped, you find out here.
+
+Status is set by **evidence, not confidence**. One screen makes a rule
+`emerging`, and it will say so plainly if you try to call it `established`
+before it has earned it.
+
+Output is a rule file. Written only after you accept it.
+
+---
+
+### `/ds-rules`
+
+```bash
+/ds-rules                    # index of every rule
+/ds-rules RULE-LIST-001      # one rule in full
+/ds-rules card               # every rule governing the Card component
+```
+
+**Read-only.** With no argument you get an index — id, name, status, scope,
+what it applies to, evidence count — sorted with `established` first. Below it,
+three flags: rules with enough evidence to be promoted, rules with open
+questions, and pairs that look like they contradict each other.
+
+Modifies nothing, ever.
+
+---
+
+### `/ds-decide`
+
+```bash
+/ds-decide keeping per-item cards inside groups on the activity feed — items are
+individually draggable and the card boundary is the drag affordance
+```
+
+**Records a decision as an ADR**, including — especially — one that overrules
+the review.
+
+The most valuable field is *what the review did not know*. When you overrule a
+recommendation, the constraint you had and it lacked is the thing that stops the
+same wrong recommendation recurring. That is worth more than the decision itself.
+
+Also captures what was rejected and why, what the decision invalidates, and
+whether it binds future cases or is a one-off. If it changes a rule, the
+amendment is proposed alongside it.
+
+It records; it does not argue.
+
+---
+
+### `/ds-publish`
+
+```bash
+/ds-publish                  # everything stale
+/ds-publish card             # one component
+```
+
+**Pushes accepted components to a [Claude Design](https://claude.ai/design)
+project** as browsable, self-contained preview cards — for teammates who will
+never open a Markdown file.
+
+Your knowledge base stays the source of truth. Claude Design gets a rendering of
+it, pushed **incrementally**: each component carries a spec hash, and unchanged
+specs are skipped.
+
+Guardrails, because this sends content off your machine:
+
+- Drafts and proposals are never published. Only what you accepted.
+- Every run shows its full path list and stops. Confirming one publish does not
+  confirm the next.
+- It never deletes a remote path just because you have no local counterpart —
+  a teammate may own it.
+- ADRs stay local by default. They record disagreement candidly, and that
+  candour is for your team, not a browsable gallery.
+
+Requires `/design-login` first.
+
+---
+
+### `/ds-audit`
+
+```bash
+/ds-audit
+/ds-audit components/
+```
+
+**Reads the whole knowledge base and reports what is wrong with it:**
+contradictions between rules, components that violate a rule governing them,
+orphans (components used on fewer than three screens, rules with no evidence),
+rules stalled in `emerging` that have earned promotion, coverage gaps
+(undefined states, missing accessibility notes), and system-wide anti-patterns —
+especially domain leakage and variant explosion.
+
+Ends with the three highest-leverage fixes and why those three.
+
+Read-only. Proposes nothing destructive.
+
+---
+
+# How the pieces fit
+
+```
+ds-curator/                ← the engine. Public, generic, no product content.
+  skills/ds-curator/       SKILL.md, references, templates
+  commands/                the seven /ds-* commands
+
+workspace/                 ← YOUR system. Gitignored. Never published here.
+  SYSTEM.md                identity, principles, constraints
+  tokens.md                the scales
+  components/              one file per component
+  rules/                   one file per rule
+  decisions/               ADRs
+  intake/                  raw candidates and Q&A transcripts
+  CHANGELOG.md
+
+build/                     ← rendered previews for /ds-publish. Gitignored.
+```
+
+`workspace/` and `build/` are in `.gitignore` from the first commit. Nothing
+about your product, your tokens, or your rules ends up in this repo.
+
+## A normal week
+
+```bash
+/ds-evaluate <figma-url>     # new screen has something unfamiliar in it
+/ds-decide <what you chose>  # you overruled the verdict; record why
+/ds-intake <the pattern>     # the third instance — it is a rule now
+/ds-rules                    # check whether it is ready to promote
+/ds-publish                  # share what stabilized
+```
 
 ## Design decisions in this tool
 

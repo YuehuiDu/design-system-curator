@@ -5,9 +5,9 @@ argument-hint: "<the decision, and why>"
 
 Record this decision: $ARGUMENTS
 
-Load the `design-system-curator` skill. Write an ADR into `workspace/decisions/`
+Load the `ds-curator` skill. Write an ADR into `workspace/decisions/`
 using the template at `templates/decisions/ADR-TEMPLATE.md` inside the
-`design-system-curator` skill directory.
+`ds-curator` skill directory.
 
 Capture, in this order of importance:
 

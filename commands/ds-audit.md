@@ -5,7 +5,7 @@ argument-hint: "[optional: a path or area to scope the audit to]"
 
 Audit the design system: $ARGUMENTS
 
-Load the `design-system-curator` skill and read the whole knowledge base. Report,
+Load the `ds-curator` skill and read the whole knowledge base. Report,
 with file citations and no padding:
 
 - **Contradictions** — rules that disagree; components that violate a rule that

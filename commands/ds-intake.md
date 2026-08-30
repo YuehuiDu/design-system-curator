@@ -5,7 +5,7 @@ argument-hint: "<describe the rule or pattern in your own words>"
 
 Capture this into the design system: $ARGUMENTS
 
-Load the `design-system-curator` skill and run the "Capturing rules from screens"
+Load the `ds-curator` skill and run the "Capturing rules from screens"
 flow, plus `references/04-rule-authoring.md`.
 
 Do **not** simply transcribe what the user said. A rule stated once from one

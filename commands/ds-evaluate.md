@@ -5,7 +5,7 @@ argument-hint: "<Figma URL, file path, or a description of the candidate>"
 
 Evaluate this candidate against the design system: $ARGUMENTS
 
-Load the `design-system-curator` skill and run the full seven-step evaluation
+Load the `ds-curator` skill and run the full seven-step evaluation
 pipeline. Do not shortcut it.
 
 - Read the knowledge base first. Cite the files you read.
