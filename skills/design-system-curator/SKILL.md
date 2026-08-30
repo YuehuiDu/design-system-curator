@@ -211,6 +211,10 @@ Load only what the current task needs.
 | `references/04-rule-authoring.md` | writing or amending a rule |
 | `references/05-figma-intake.md` | the candidate is a Figma URL |
 
+Scaffolds for new files live in this skill's `templates/` directory:
+`templates/design-system/` (SYSTEM, tokens, component and rule templates) and
+`templates/decisions/ADR-TEMPLATE.md`.
+
 ---
 
 ## Standing rules for this skill

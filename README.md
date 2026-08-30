@@ -84,7 +84,15 @@ every rule as law.
 /plugin install design-system-curator
 ```
 
-Or copy `skills/design-system-curator/` into `.claude/skills/` in any project.
+Or install it as a plain skill — no plugin machinery required:
+
+```bash
+ln -s "$PWD/skills/design-system-curator" ~/.claude/skills/design-system-curator
+for f in commands/ds-*.md; do ln -s "$PWD/$f" ~/.claude/commands/$(basename $f); done
+```
+
+Use `.claude/` inside a project instead of `~/.claude/` to scope it to one project.
+Restart your Claude Code session afterwards so the new skill and commands load.
 
 ## Use
 
