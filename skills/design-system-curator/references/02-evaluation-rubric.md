@@ -37,7 +37,7 @@ existing component's spec was written from a single screen.
 **The proposal is a layout, not a thing.** See the composition trap. Output a
 rule instead of a component.
 
-**The proposal is a content type.** `PatientCard`, `InvoiceCard`, and `OrderCard`
+**The proposal is a content type.** `InvoiceCard`, `ProductCard`, and `OrderCard`
 are one `Card` with three content compositions. Components encode structure;
 they must not encode domain content. This is the single most common source of
 component sprawl.
@@ -50,7 +50,7 @@ shared vocabulary for the failure modes.
 | Anti-pattern | Signature | What to do |
 |---|---|---|
 | **Component sprawl** | new component differs only in padding, color, or content | EXTEND with a variant, or nothing at all |
-| **Domain leakage** | name contains a business noun (Patient, Invoice, Provider) | rename to structure; content is composition |
+| **Domain leakage** | name contains a business noun (Invoice, Product, Subscriber) | rename to structure; content is composition |
 | **Variant explosion** | more than ~6 variants, or variants that multiply combinatorially | some variants are slots; some are separate components |
 | **Boolean pileup** | `isCompact isBordered hasIcon isSelected …` | replace with one `variant` enum plus slots |
 | **Orphan token** | a hex, px, or ms value not on any scale | either extend the scale deliberately or use the nearest step |

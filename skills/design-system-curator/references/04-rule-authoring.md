@@ -148,7 +148,7 @@ three-deep surface stacking.
 ## Evidence
 | Screen | Date | Notes |
 |---|---|---|
-| Connections list | 2026-08-30 | three groups; origin of the rule |
+| Team directory | 2026-08-30 | three groups; origin of the rule |
 
 ## Conflicts with
 RULE-SURF-002 (max nesting depth 2) — the exception clause above exists to
